@@ -310,7 +310,7 @@ a.stub-meta{text-decoration:none}
 (function(){
 'use strict';
 
-/* ---------- data: results through matchday 4 of 2026/27, appended by scripts/update_matches.py ---------- */
+/* ---------- data: results through matchday 5 of 2026/27, appended by scripts/update_matches.py ---------- */
 var TEAMS=['AEK Athens','Arsenal','Aston Villa','Atlético Madrid','Barcelona','Bayern München','Bodø/Glimt','Borussia Dortmund','Club Brugge','Como','Fenerbahçe','Feyenoord','Galatasaray','Inter','LASK','Lens','Lille','Liverpool','Manchester City','Manchester United','Napoli','Paris Saint-Germain','Porto','PSV Eindhoven','RB Leipzig','Real Betis','Real Madrid','Roma','Sabah','Shakhtar Donetsk','Slavia Praha','Slovan Bratislava','Sporting CP','Stuttgart','Villarreal','Viking'];
 var RAW=[
  [1,'2026-09-08','Aston Villa',3,'Club Brugge',2],
@@ -384,28 +384,28 @@ var RAW=[
  [4,'2026-11-04','Borussia Dortmund',2,'Real Betis',1],
  [4,'2026-11-04','Porto',4,'Napoli',1],
  [4,'2026-11-04','Lens',1,'Como',9],
- [4,'2026-11-04','Viking',4,'Sabah',1]
+ [4,'2026-11-04','Viking',4,'Sabah',1],
+ [5,'2026-11-24','Galatasaray',1,'Aston Villa',0],
+ [5,'2026-11-24','Bodø/Glimt',1,'LASK',0],
+ [5,'2026-11-24','Real Madrid',5,'PSV Eindhoven',1],
+ [5,'2026-11-24','Manchester City',2,'Napoli',2],
+ [5,'2026-11-24','Arsenal',1,'Borussia Dortmund',1],
+ [5,'2026-11-24','Feyenoord',0,'Porto',1],
+ [5,'2026-11-24','Slovan Bratislava',0,'Real Betis',2],
+ [5,'2026-11-24','RB Leipzig',3,'Lens',1],
+ [5,'2026-11-24','Como',1,'AEK Athens',0],
+ [5,'2026-11-25','Sabah',1,'Barcelona',4],
+ [5,'2026-11-25','Slavia Praha',0,'Villarreal',1],
+ [5,'2026-11-25','Inter',2,'Stuttgart',0],
+ [5,'2026-11-25','Atlético Madrid',2,'Viking',0],
+ [5,'2026-11-25','Paris Saint-Germain',2,'Roma',2],
+ [5,'2026-11-25','Club Brugge',0,'Liverpool',3],
+ [5,'2026-11-25','Lille',2,'Bayern München',1],
+ [5,'2026-11-25','Sporting CP',2,'Manchester United',2],
+ [5,'2026-11-25','Shakhtar Donetsk',0,'Fenerbahçe',1]
 ];
 // Fixtures not played yet, rewritten on every run of scripts/update_matches.py: [md, 'YYYY-MM-DD', home, away]
 var UPCOMING=[
- [5,'2026-11-24','Galatasaray','Aston Villa'],
- [5,'2026-11-24','Bodø/Glimt','LASK'],
- [5,'2026-11-24','Real Madrid','PSV Eindhoven'],
- [5,'2026-11-24','Manchester City','Napoli'],
- [5,'2026-11-24','Arsenal','Borussia Dortmund'],
- [5,'2026-11-24','Feyenoord','Porto'],
- [5,'2026-11-24','Slovan Bratislava','Real Betis'],
- [5,'2026-11-24','RB Leipzig','Lens'],
- [5,'2026-11-24','Como','AEK Athens'],
- [5,'2026-11-25','Sabah','Barcelona'],
- [5,'2026-11-25','Slavia Praha','Villarreal'],
- [5,'2026-11-25','Inter','Stuttgart'],
- [5,'2026-11-25','Atlético Madrid','Viking'],
- [5,'2026-11-25','Paris Saint-Germain','Roma'],
- [5,'2026-11-25','Club Brugge','Liverpool'],
- [5,'2026-11-25','Lille','Bayern München'],
- [5,'2026-11-25','Sporting CP','Manchester United'],
- [5,'2026-11-25','Shakhtar Donetsk','Fenerbahçe'],
  [6,'2026-12-08','Villarreal','Sabah'],
  [6,'2026-12-08','Viking','Feyenoord'],
  [6,'2026-12-08','Barcelona','Manchester City'],
@@ -629,7 +629,7 @@ function matchesView(){
     if(V.logged)list=list.filter(function(m){return S.logs[m.id]});
     list.sort(function(a,b){return b.date.localeCompare(a.date)||a.id.localeCompare(b.id)});
   }
-  var h='<div class="pagehead"><h1>Champions League 2026/27</h1><p class="lede">Log a match, give it stars, say what you thought. Results here run through matchday 4. If something newer has been played, add it yourself.</p></div>';
+  var h='<div class="pagehead"><h1>Champions League 2026/27</h1><p class="lede">Log a match, give it stars, say what you thought. Results here run through matchday 5. If something newer has been played, add it yourself.</p></div>';
   h+='<div class="toolbar"><div class="chips" role="group" aria-label="Filter by matchday"><button class="chip" data-act="filter" data-f="all" aria-pressed="'+(V.filter==='all')+'">All</button>';
   mds.forEach(function(md){h+='<button class="chip" data-act="filter" data-f="'+md+'" aria-pressed="'+(V.filter===String(md))+'">'+(md===9?'Knockouts':'MD '+md)+'</button>'});
   if(UP.length)h+='<button class="chip" data-act="filter" data-f="up" aria-pressed="'+up+'">Upcoming</button>';
